@@ -1,0 +1,289 @@
+{
+  "run_started_utc": "2026-12-10T12:27:51+00:00",
+  "run_finished_utc": "2026-12-10T12:27:53+00:00",
+  "epias": {
+    "endpoint": "https://seffaflik.epias.com.tr/electricity-service/v1/consumption/data/realtime-consumption",
+    "requests_in_this_run": 0,
+    "login_tickets_requested_in_this_run": 0,
+    "monthly_files": 60,
+    "months_with_unexpected_row_count": [],
+    "per_year": {
+      "2021": {
+        "rows": 8760,
+        "expected_hours": 8760,
+        "missing_hours": 0,
+        "missing_examples": [],
+        "duplicated_hours": 0,
+        "null_values": 0,
+        "zero_or_negative": 0,
+        "min_mwh": 20552.53,
+        "min_at": "2021-05-14 06:00:00",
+        "max_mwh": 55575.02,
+        "max_at": "2021-08-04 14:00:00",
+        "mean_mwh": 37305.33
+      },
+      "2022": {
+        "rows": 8760,
+        "expected_hours": 8760,
+        "missing_hours": 0,
+        "missing_examples": [],
+        "duplicated_hours": 0,
+        "null_values": 0,
+        "zero_or_negative": 0,
+        "min_mwh": 19209.2,
+        "min_at": "2022-05-03 06:00:00",
+        "max_mwh": 51353.67,
+        "max_at": "2022-08-03 14:00:00",
+        "mean_mwh": 36964.54
+      },
+      "2023": {
+        "rows": 8760,
+        "expected_hours": 8760,
+        "missing_hours": 0,
+        "missing_examples": [],
+        "duplicated_hours": 0,
+        "null_values": 0,
+        "zero_or_negative": 0,
+        "min_mwh": 19595.44,
+        "min_at": "2023-04-22 06:00:00",
+        "max_mwh": 54044.88,
+        "max_at": "2023-07-26 14:00:00",
+        "mean_mwh": 37023.17
+      },
+      "2024": {
+        "rows": 8784,
+        "expected_hours": 8784,
+        "missing_hours": 0,
+        "missing_examples": [],
+        "duplicated_hours": 0,
+        "null_values": 0,
+        "zero_or_negative": 0,
+        "min_mwh": 20062.44,
+        "min_at": "2024-04-11 07:00:00",
+        "max_mwh": 57772.4,
+        "max_at": "2024-07-23 14:00:00",
+        "mean_mwh": 39012.67
+      },
+      "2025": {
+        "rows": 8760,
+        "expected_hours": 8760,
+        "missing_hours": 0,
+        "missing_examples": [],
+        "duplicated_hours": 0,
+        "null_values": 0,
+        "zero_or_negative": 0,
+        "min_mwh": 21419.13,
+        "min_at": "2025-03-31 07:00:00",
+        "max_mwh": 59503.67,
+        "max_at": "2025-07-28 14:00:00",
+        "mean_mwh": 40240.84
+      }
+    },
+    "total_rows": 43824,
+    "columns": [
+      "date",
+      "time",
+      "consumption_mwh",
+      "source_file"
+    ]
+  },
+  "open_meteo": {
+    "endpoint": "https://archive-api.open-meteo.com/v1/archive",
+    "variables": [
+      "temperature_2m",
+      "relative_humidity_2m",
+      "shortwave_radiation",
+      "cloud_cover"
+    ],
+    "period": [
+      "2022-01-01",
+      "2025-12-31"
+    ],
+    "provinces": {
+      "istanbul": {
+        "lat": 41.01,
+        "lon": 28.98
+      },
+      "ankara": {
+        "lat": 39.93,
+        "lon": 32.86
+      },
+      "izmir": {
+        "lat": 38.42,
+        "lon": 27.14
+      },
+      "bursa": {
+        "lat": 40.19,
+        "lon": 29.06
+      },
+      "antalya": {
+        "lat": 36.9,
+        "lon": 30.7
+      },
+      "adana": {
+        "lat": 37.0,
+        "lon": 35.32
+      },
+      "konya": {
+        "lat": 37.87,
+        "lon": 32.48
+      },
+      "gaziantep": {
+        "lat": 37.07,
+        "lon": 37.38
+      }
+    },
+    "per_province": {
+      "adana": {
+        "rows": 35064,
+        "expected_hours": 35064,
+        "duplicated_hours": 0,
+        "null_temperature_2m": 0,
+        "null_relative_humidity_2m": 0,
+        "null_shortwave_radiation": 0,
+        "null_cloud_cover": 0,
+        "temp_min": -1.1,
+        "temp_max": 45.2
+      },
+      "ankara": {
+        "rows": 35064,
+        "expected_hours": 35064,
+        "duplicated_hours": 0,
+        "null_temperature_2m": 0,
+        "null_relative_humidity_2m": 0,
+        "null_shortwave_radiation": 0,
+        "null_cloud_cover": 0,
+        "temp_min": -12.3,
+        "temp_max": 40.5
+      },
+      "antalya": {
+        "rows": 35064,
+        "expected_hours": 35064,
+        "duplicated_hours": 0,
+        "null_temperature_2m": 0,
+        "null_relative_humidity_2m": 0,
+        "null_shortwave_radiation": 0,
+        "null_cloud_cover": 0,
+        "temp_min": -1.1,
+        "temp_max": 44.5
+      },
+      "bursa": {
+        "rows": 35064,
+        "expected_hours": 35064,
+        "duplicated_hours": 0,
+        "null_temperature_2m": 0,
+        "null_relative_humidity_2m": 0,
+        "null_shortwave_radiation": 0,
+        "null_cloud_cover": 0,
+        "temp_min": -10.5,
+        "temp_max": 42.1
+      },
+      "gaziantep": {
+        "rows": 35064,
+        "expected_hours": 35064,
+        "duplicated_hours": 0,
+        "null_temperature_2m": 0,
+        "null_relative_humidity_2m": 0,
+        "null_shortwave_radiation": 0,
+        "null_cloud_cover": 0,
+        "temp_min": -11.0,
+        "temp_max": 43.6
+      },
+      "istanbul": {
+        "rows": 35064,
+        "expected_hours": 35064,
+        "duplicated_hours": 0,
+        "null_temperature_2m": 0,
+        "null_relative_humidity_2m": 0,
+        "null_shortwave_radiation": 0,
+        "null_cloud_cover": 0,
+        "temp_min": -6.6,
+        "temp_max": 39.6
+      },
+      "izmir": {
+        "rows": 35064,
+        "expected_hours": 35064,
+        "duplicated_hours": 0,
+        "null_temperature_2m": 0,
+        "null_relative_humidity_2m": 0,
+        "null_shortwave_radiation": 0,
+        "null_cloud_cover": 0,
+        "temp_min": -1.8,
+        "temp_max": 43.1
+      },
+      "konya": {
+        "rows": 35064,
+        "expected_hours": 35064,
+        "duplicated_hours": 0,
+        "null_temperature_2m": 0,
+        "null_relative_humidity_2m": 0,
+        "null_shortwave_radiation": 0,
+        "null_cloud_cover": 0,
+        "temp_min": -17.2,
+        "temp_max": 40.7
+      }
+    },
+    "total_rows": 280512
+  },
+  "holidays": {
+    "package_version": "0.110",
+    "rows": 84,
+    "per_category": {
+      "public": 69,
+      "half_day": 15
+    },
+    "manual_additions_rows": 15
+  },
+  "population": [
+    {
+      "province": "istanbul",
+      "population_2024": 15701602
+    },
+    {
+      "province": "ankara",
+      "population_2024": 5864049
+    },
+    {
+      "province": "izmir",
+      "population_2024": 4493242
+    },
+    {
+      "province": "bursa",
+      "population_2024": 3238618
+    },
+    {
+      "province": "antalya",
+      "population_2024": 2722103
+    },
+    {
+      "province": "konya",
+      "population_2024": 2330024
+    },
+    {
+      "province": "adana",
+      "population_2024": 2280484
+    },
+    {
+      "province": "gaziantep",
+      "population_2024": 2193363
+    }
+  ],
+  "comparison_with_2024_manual_export": {
+    "file": "Gercek_Zamanli_Tuketim-01012024-31122024.xlsx",
+    "excel_rows": 8784,
+    "api_rows_2024": 8784,
+    "matched_hours": 8784,
+    "only_in_excel": 0,
+    "only_in_api": 0,
+    "hours_with_difference_over_0_01_mwh": 0,
+    "max_abs_difference_mwh": 0.0
+  },
+  "versions": {
+    "pandas": "3.0.5",
+    "requests": "2.34.2"
+  },
+  "downloads_in_this_run": {
+    "epias_months": 0,
+    "open_meteo_provinces": 0
+  }
+}

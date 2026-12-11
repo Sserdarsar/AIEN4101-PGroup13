@@ -1,0 +1,60 @@
+# Electricity Consumption and Temperature in Türkiye
+
+AIEN4101 Introduction to Data Science · PGroup13 (Hude El-Hilali, Ahmet Serdar Sarı, Hande Nur Uygun)
+
+Repository: https://github.com/Sserdarsar/AIEN4101-PGroup13
+
+How much of Türkiye's hourly electricity consumption is explained by temperature, time of day, weekday and holidays?
+
+## Structure
+
+```
+data/
+  PGroup13_raw_data.xlsx       all raw tables in one workbook
+  raw/
+    epias/                     EPİAŞ real-time consumption, one JSON per month (unchanged API responses)
+    epias_manual_export/       2024 export downloaded by hand from the website (test before the proposal)
+    open_meteo/                Open-Meteo hourly weather, one JSON per province (unchanged)
+    holidays/                  holidays package output + manual additions (idari izin days)
+    epias_realtime_consumption_2021_2025.csv      all months flattened, values unchanged
+    open_meteo_hourly_8_provinces_2022_2025.csv   all provinces flattened, values unchanged
+    collection_summary.json    row accounting and checks written by the collection notebook
+    collection_check_rerun.json   checks repeated from the saved files, without downloads
+  reference/
+    province_population_2024.csv   TÜİK ADNKS 2024, used for the weights
+  processed/                   (preprocessing milestone)
+notebooks/
+  01_data_collection.ipynb
+  01_data_collection_colab_run.ipynb   outputs of the collection run (10 Dec 2026, Colab)
+  02_first_look.ipynb                  reproduces the tables and figure of the collection report
+reports/
+  PGroup13_Proposal.pdf
+  PGroup13_Data_Collection_Report.pdf
+  figures/                             Figure 1 of the collection report
+tests/
+  mock_services.py                     fake EPİAŞ and Open-Meteo services for an offline test
+```
+
+Data collection deliverables (Milestone 2): see reports/PGroup13_Data_Collection_Report.pdf, Section 8.
+
+## Run the collection
+
+```bash
+pip install -r requirements.txt
+cp .env.example .env        # then write your EPİAŞ username (e-mail) and password into .env
+jupyter notebook notebooks/01_data_collection.ipynb    # Run All
+```
+
+`.env` is listed in `.gitignore`: the password is never committed.
+Downloads are resumable; files that already exist are skipped.
+
+In Google Colab: put the folder in My Drive and add the secrets EPIAS_USERNAME and EPIAS_PASSWORD (key icon). The collection run of 10 Dec 2026 was made this way (notebooks/01_data_collection_colab_run.ipynb).
+
+## Sources
+
+* EPİAŞ Transparency Platform, real-time consumption (seffaflik.epias.com.tr). Reuse allowed with the source named.
+* Open-Meteo Historical Weather API (open-meteo.com), CC BY 4.0.
+* `holidays` Python package (Türkiye); religious holiday dates checked against Borsa İstanbul's official holiday list.
+* TÜİK, Adrese Dayalı Nüfus Kayıt Sistemi 2024.
+
+Course project only. Raw data is deleted after grading.
