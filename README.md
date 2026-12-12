@@ -22,6 +22,7 @@ data/
     collection_check_rerun.json   checks repeated from the saved files, without downloads
   reference/
     province_population_2024.csv   TÜİK ADNKS 2024, used for the weights
+    tuik_adnks_province_population.xlsx   TÜİK ADNKS province table 2007–2025, as downloaded
   processed/                   (preprocessing milestone)
 notebooks/
   01_data_collection.ipynb
@@ -55,6 +56,6 @@ In Google Colab: put the folder in My Drive and add the secrets EPIAS_USERNAME a
 * EPİAŞ Transparency Platform, real-time consumption (seffaflik.epias.com.tr). Reuse allowed with the source named.
 * Open-Meteo Historical Weather API (open-meteo.com), CC BY 4.0.
 * `holidays` Python package (Türkiye); religious holiday dates checked against Borsa İstanbul's official holiday list.
-* TÜİK, Adrese Dayalı Nüfus Kayıt Sistemi 2024.
+* TÜİK, Adrese Dayalı Nüfus Kayıt Sistemi (ADNKS), table Yıllara Göre İl Nüfusları (data.tuik.gov.tr).
 
-Course project only. Raw data is deleted after grading.
+Course project only. All data come from public sources and contain no personal data.
