@@ -23,20 +23,28 @@ data/
   reference/
     province_population_2024.csv   TÜİK ADNKS 2024, used for the weights
     tuik_adnks_province_population.xlsx   TÜİK ADNKS province table 2007–2025, as downloaded
-  processed/                   (preprocessing milestone)
+  processed/                   output of 03_preprocessing.ipynb
+    hourly_clean_2022_2025.csv     clean hourly dataset, 35,064 rows (2022–2025), no missing values
+    linear_design_2022_2025.csv    same rows, one-hot encoded for the linear model
+    preprocessing_log.csv          every decision with the number of affected rows
+    base_temperature_search.csv    MAE of the 36 degree-hour base pairs
+    population_weights.csv, yearly_means.csv
 notebooks/
   01_data_collection.ipynb
   01_data_collection_colab_run.ipynb   outputs of the collection run (10 Dec 2026, Colab)
   02_first_look.ipynb                  reproduces the tables and figure of the collection report
+  03_preprocessing.ipynb               raw files -> clean hourly dataset + preprocessing log
 reports/
   PGroup13_Proposal.pdf
   PGroup13_Data_Collection_Report.pdf
+  PGroup13_Preprocessing_Log.pdf
   figures/                             Figure 1 of the collection report
 tests/
   mock_services.py                     fake EPİAŞ and Open-Meteo services for an offline test
 ```
 
 Data collection deliverables (Milestone 2): see reports/PGroup13_Data_Collection_Report.pdf, Section 8.
+Data preprocessing deliverables (Milestone 3): notebooks/03_preprocessing.ipynb, data/processed/, reports/PGroup13_Preprocessing_Log.pdf.
 
 ## Run the collection
 
@@ -50,6 +58,15 @@ jupyter notebook notebooks/01_data_collection.ipynb    # Run All
 Downloads are resumable; files that already exist are skipped.
 
 In Google Colab: put the folder in My Drive and add the secrets EPIAS_USERNAME and EPIAS_PASSWORD (key icon). The collection run of 10 Dec 2026 was made this way (notebooks/01_data_collection_colab_run.ipynb).
+
+## Run the preprocessing
+
+```bash
+jupyter notebook notebooks/03_preprocessing.ipynb    # Run All, about 15 seconds
+```
+
+No login is needed, except once for the UEÇM comparison (Step 3): the 2024 UEÇM files are downloaded with the same
+EPİAŞ login (Colab secrets or `.env`) and saved in `data/raw/epias_uecm/`. Without the login that step is skipped.
 
 ## Sources
 

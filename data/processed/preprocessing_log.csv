@@ -1,0 +1,24 @@
+step,issue,decision,rows_affected
+2,EPİAŞ timestamps carry an offset,"offset(s) ['+03:00']; dropped, timestamp kept as local start of hour",43824
+2,duplicated consumption hours,none found; nothing removed,0
+2,missing consumption hours (2021–2025),none found; no interpolation needed,0
+2,"zero, negative or empty consumption",none found,0
+2,"weather: duplicated or missing province-hours, empty values",none found,0
+2,weather values outside physical ranges,none found,0
+2,day-first dates / comma decimals of the website export,xlsx export already typed; equals the API data (max difference 0.00 MWh); API data used,8784
+2,"hour-to-hour changes above 6,000 MWh","all at 07:00→08:00 on weekdays (start of the working day); real, kept",240
+3,real-time consumption is preliminary,UEÇM 2024 not yet downloaded (needs the EPİAŞ login); comparison pending,0
+4,radiation is the mean of the preceding hour,moved one hour back to match the consumption hour; last hour (night) set to 0,8
+4,8 provinces combined into national weather,"population weights of each year (TÜİK, 2022–2025); vs. fixed 2024 weights at most 0.076 °C",35064
+5,official holidays,"55 days flagged (holiday), of them 28 religious",1320
+5,"half-days from 13:00 (bayram eves, 28 October)",12 days; hours 13:00–23:00 flagged (half_day_off),132
+5,administrative leave (public employees),9 full and 2 half days (2022–2025); half days flagged before 13:00,242
+5,bridge days (not in any source),"6 working weekdays with a day off on both sides, derived from the calendar",144
+6,earthquake of 6 Feb 2023,06 Feb–07 Feb 2023 flagged (2 days; deviation more than 1 SD below the 4 weeks before),48
+6,"election days (14 May 2023, 28 May 2023, 31 Mar 2024)",flagged (election_day); kept in the data,72
+7,one-week lag,same hour 168 h earlier; first week of 2022 from 2021; no missing values,35064
+7,ratio target,consumption / mean of the previous year (2021–2024 means),35064
+7,2021 mean lowered by the lockdown,kept; 2022 ratios 0.74 % higher than without the lockdown weeks,8760
+8,base temperatures of the degree-hours,"heating 18 °C, cooling 18 °C: lowest mean MAE of the linear model, folds 2023 and 2024 (2195 MWh)",36
+9,"categorical hour, weekday, month for the linear model","one-hot, first category dropped (23 + 6 + 11 columns)",35064
+10,clean hourly table,"2022–2025, one row per hour, no missing values (holiday_name empty on normal days)",35064
