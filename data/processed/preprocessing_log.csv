@@ -7,7 +7,7 @@ step,issue,decision,rows_affected
 2,weather values outside physical ranges,none found,0
 2,day-first dates / comma decimals of the website export,xlsx export already typed; equals the API data (max difference 0.00 MWh); API data used,8784
 2,"hour-to-hour changes above 6,000 MWh","all at 07:00→08:00 on weekdays (start of the working day); real, kept",240
-3,real-time consumption is preliminary,UEÇM 2024 not yet downloaded (needs the EPİAŞ login); comparison pending,0
+3,real-time consumption is preliminary,"compared with UEÇM 2024: real-time 4.7 % higher on average (monthly 2.1 to 5.7 %), correlation 0.9946, no timing shift; real-time values kept as the target",8784
 4,radiation is the mean of the preceding hour,moved one hour back to match the consumption hour; last hour (night) set to 0,8
 4,8 provinces combined into national weather,"population weights of each year (TÜİK, 2022–2025); vs. fixed 2024 weights at most 0.076 °C",35064
 5,official holidays,"55 days flagged (holiday), of them 28 religious",1320

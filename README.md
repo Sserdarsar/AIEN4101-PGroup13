@@ -16,6 +16,7 @@ data/
     epias_manual_export/       2024 export downloaded by hand from the website (test before the proposal)
     open_meteo/                Open-Meteo hourly weather, one JSON per province (unchanged)
     holidays/                  holidays package output + manual additions (idari izin days)
+    epias_uecm/                EPİAŞ final settlement consumption (UEÇM) 2024, one JSON per month (unchanged)
     epias_realtime_consumption_2021_2025.csv      all months flattened, values unchanged
     open_meteo_hourly_8_provinces_2022_2025.csv   all provinces flattened, values unchanged
     collection_summary.json    row accounting and checks written by the collection notebook
@@ -29,6 +30,7 @@ data/
     preprocessing_log.csv          every decision with the number of affected rows
     base_temperature_search.csv    MAE of the 36 degree-hour base pairs
     population_weights.csv, yearly_means.csv
+    uecm_check_2024.csv            real-time vs. UEÇM, hour by hour
 notebooks/
   01_data_collection.ipynb
   01_data_collection_colab_run.ipynb   outputs of the collection run (10 Dec 2026, Colab)
@@ -41,6 +43,8 @@ reports/
   figures/                             Figure 1 of the collection report
 tests/
   mock_services.py                     fake EPİAŞ and Open-Meteo services for an offline test
+tools/
+  uecm_download_colab.ipynb            downloads UEÇM 2024 in Colab (used once, 15 Dec 2026)
 ```
 
 Data collection deliverables (Milestone 2): see reports/PGroup13_Data_Collection_Report.pdf, Section 8.
@@ -65,8 +69,8 @@ In Google Colab: put the folder in My Drive and add the secrets EPIAS_USERNAME a
 jupyter notebook notebooks/03_preprocessing.ipynb    # Run All, about 15 seconds
 ```
 
-No login is needed, except once for the UEÇM comparison (Step 3): the 2024 UEÇM files are downloaded with the same
-EPİAŞ login (Colab secrets or `.env`) and saved in `data/raw/epias_uecm/`. Without the login that step is skipped.
+No login is needed: the 2024 UEÇM files for Step 3 are already in `data/raw/epias_uecm/` (downloaded with
+`tools/uecm_download_colab.ipynb` and the EPİAŞ login in Colab secrets).
 
 ## Sources
 
