@@ -1,24 +1,26 @@
-step,issue,decision,rows_affected
-2,EPİAŞ timestamps carry an offset,"offset(s) ['+03:00']; dropped, timestamp kept as local start of hour",43824
-2,duplicated consumption hours,none found; nothing removed,0
-2,missing consumption hours (2021–2025),none found; no interpolation needed,0
-2,"zero, negative or empty consumption",none found,0
-2,"weather: duplicated or missing province-hours, empty values",none found,0
-2,weather values outside physical ranges,none found,0
-2,day-first dates / comma decimals of the website export,xlsx export already typed; equals the API data (max difference 0.00 MWh); API data used,8784
-2,"hour-to-hour changes above 6,000 MWh","all at 07:00→08:00 on weekdays (start of the working day); real, kept",240
-3,real-time consumption is preliminary,"compared with UEÇM 2024: real-time 4.7 % higher on average (monthly 2.1 to 5.7 %), correlation 0.9946, no timing shift; real-time values kept as the target",8784
-4,radiation is the mean of the preceding hour,moved one hour back to match the consumption hour; last hour (night) set to 0,8
-4,8 provinces combined into national weather,"population weights of each year (TÜİK, 2022–2025); vs. fixed 2024 weights at most 0.076 °C",35064
-5,official holidays,"55 days flagged (holiday), of them 28 religious",1320
-5,"half-days from 13:00 (bayram eves, 28 October)",12 days; hours 13:00–23:00 flagged (half_day_off),132
-5,administrative leave (public employees),9 full and 2 half days (2022–2025); half days flagged before 13:00,242
-5,bridge days (not in any source),"6 working weekdays with a day off on both sides, derived from the calendar",144
-6,earthquake of 6 Feb 2023,06 Feb–07 Feb 2023 flagged (2 days; deviation more than 1 SD below the 4 weeks before),48
-6,"election days (14 May 2023, 28 May 2023, 31 Mar 2024)",flagged (election_day); kept in the data,72
-7,one-week lag,same hour 168 h earlier; first week of 2022 from 2021; no missing values,35064
-7,ratio target,consumption / mean of the previous year (2021–2024 means),35064
-7,2021 mean lowered by the lockdown,kept; 2022 ratios 0.74 % higher than without the lockdown weeks,8760
-8,base temperatures of the degree-hours,"heating 18 °C, cooling 18 °C: lowest mean MAE of the linear model, folds 2023 and 2024 (2195 MWh)",36
-9,"categorical hour, weekday, month for the linear model","one-hot, first category dropped (23 + 6 + 11 columns)",35064
-10,clean hourly table,"2022–2025, one row per hour, no missing values (holiday_name empty on normal days)",35064
+no,where,found,done,why,rows_affected
+1,2 · timestamps,"43,824 EPİAŞ timestamps with the offset +03:00; Open-Meteo without offset","offset dropped; one naive local timestamp, the start of the hour","Türkiye has no daylight saving time since 2016, so local time is unambiguous and both sources can be joined on it",43824
+2,2 · timestamps,0 duplicated consumption hours,nothing to do,a duplicate would count one hour twice,0
+3,2 · timestamps,"0 missing consumption hours of 43,824 (2021–2025)","no interpolation needed (planned: linear for single hours, longer gaps left missing)",the models need one value per hour,0
+4,2 · timestamps,"0 zero, negative or empty consumption values",nothing to do,national consumption is never zero,0
+5,2 · timestamps,"weather: 0 duplicated and 0 missing province-hours, 0 empty values (280,512 rows)",nothing to do,every province needs every hour for the weighted mean,0
+6,2 · impossible values,"0 weather values outside physical ranges (temperature −40 to 50 °C, humidity and cloud 0–100 %, radiation 0–1,400 W/m²)",nothing to do,values outside these ranges would be errors,0
+7,2 · format conversion,"website shows day-first dates and comma decimals; the xlsx export (8,784 hours of 2024) stores real dates and numbers",no conversion needed; export equals the API data (largest difference 0.00 MWh); API data used,the proposal planned this conversion; the check shows the two sources agree,8784
+8,2 · large jumps,"240 hour-to-hour changes above 6,000 MWh, all from 07:00 to 08:00, 100 % on weekdays",kept,"they are the start of the working day, not errors",240
+9,3 · UEÇM,"real-time values 4.7 % higher than final UEÇM on average (monthly 2.1 to 5.7 %), correlation 0.9946, no timing shift (8,784 hours of 2024)",real-time values kept as the target; gap recorded as a limitation,real-time data exist for all years; an almost constant level gap does not change the explained variance,8784
+10,4 · radiation timing,"radiation stamped at the end of the hour it describes; consumption stamped at the start (280,512 values)","moved one hour back; the last hour (31 Dec 2025 23:00, night) has no next value and is set to 0 in 8 rows",otherwise sunlight would be matched with the wrong consumption hour,280512
+11,4 · weighted weather,"280,512 province-hours (8 provinces × 35,064 hours) for one national consumption value","combined into 35,064 national hours, weighted by each year's TÜİK population; vs. fixed 2024 weights at most 0.08 °C",consumption is national and follows where people live; the province detail is lost (the 8 provinces hold 45 % of the population),280512
+12,5 · calendar,"55 official holiday days in 2022–2025, 28 of them Ramazan or Kurban Bayramı","flagged for all 24 hours (holiday, religious_holiday)",holidays lower consumption; religious holidays are longer and move every year,1320
+13,5 · calendar,12 half-days (bayram eves and 28 October),hours 13:00–23:00 flagged (half_day_off),only the afternoon is off,132
+14,5 · calendar,9 full and 2 half days of administrative leave in 2022–2025 (manual list),full days: all hours; half days: hours before 13:00 (admin_leave),public employees are off; on a bayram eve the afternoon is already a half-day,242
+15,5 · calendar,6 working weekdays with a day off on both sides (bridge days); not in any source,flagged for all hours (bridge_day); days with half-day administrative leave not counted again,many people take these days off,144
+16,6 · earthquake,consumption 5.9 % and 4.7 % below normal on 6 and 7 Feb 2023; back within 1 SD (2.7 points) on 8 Feb,06–07 Feb 2023 flagged (earthquake_period); rows kept,the proposal decides the period from the data; flags keep the hours but let the models separate them,48
+17,6 · elections,3 election Sundays (14 and 28 May 2023: about −2 %; 31 Mar 2024: about −9 % vs. neighbouring Sundays),flagged (election_day); rows kept,listed as anomalies in the proposal,72
+18,7 · lag and target,the baseline of RQ3 needs the same hour one week earlier,consumption_lag_168h added; the first 168 hours of 2022 take their lag from 2021; 0 missing,2021 was downloaded for this,35064
+19,7 · lag and target,tree models cannot extrapolate a rising level to 2025,ratio_target = consumption / mean hourly consumption of the previous year,"proposal, Section 5",35064
+20,7 · lag and target,COVID-19 lockdown (29 Apr – 17 May 2021) lowers the 2021 mean by 0.73 %,plain 2021 mean kept; 2022 ratios are 0.74 % higher,leaving the lockdown weeks out would also leave out low-demand spring days,8760
+21,8 · degree-hours,36 pairs of base temperatures (15–22 °C) tested; mean MAE 2195 to 2237 MWh,"heating base 18 °C, cooling base 18 °C; hdh and cdh added","lowest cross-validated MAE of the linear model on 2022–2024 (proposal, Section 7); 2025 not used",35064
+22,9 · encoding,"hour, weekday and month are categories","one-hot encoded, first category dropped: 23 + 6 + 11 columns (linear_design_2022_2025.csv)",a linear model would otherwise treat hour 23 as 23 times hour 1,35064
+23,10 · output,"2021 (8,760 hours) is needed only for the lag and the 2021 mean","not in the clean table, which covers 2022–2025","the weather and the research questions cover 2022–2025 (proposal, Section 4)",8760
+24,10 · output,"raw columns no longer needed (date and time strings, source_file, province-level weather)",dropped from the clean table; the raw files keep them,the clean table has one row per hour and only the columns the analysis uses,35064
+25,10 · output,"holiday_name is empty on the 33,480 hours that are not a holiday or half-day",filled with 'none',an empty name is not missing data; the clean table has no missing values,33480

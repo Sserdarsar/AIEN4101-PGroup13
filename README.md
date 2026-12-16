@@ -27,7 +27,8 @@ data/
   processed/                   output of 03_preprocessing.ipynb
     hourly_clean_2022_2025.csv     clean hourly dataset, 35,064 rows (2022–2025), no missing values
     linear_design_2022_2025.csv    same rows, one-hot encoded for the linear model
-    preprocessing_log.csv          every decision with the number of affected rows
+    preprocessing_log.csv          every step: found, done, why, rows affected, notebook section
+    before_after.csv               rows and missing values per column, raw vs. clean
     base_temperature_search.csv    MAE of the 36 degree-hour base pairs
     population_weights.csv, yearly_means.csv
     uecm_check_2024.csv            real-time vs. UEÇM, hour by hour
