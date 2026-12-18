@@ -1,0 +1,15 @@
+<section id="tracks" class="tracks">
+<p class="eyebrow">RQ3 · Prediction set-up</p>
+<h2>Two tracks, judged on the same folds</h2>
+<div class="cards">
+<div class="card"><h3>Track A · course methods</h3><p>linear regression, k-NN, decision tree, random forest, gradient boosting; small grid search each</p></div>
+<div class="card"><h3>Track B · competition-style</h3><p>LightGBM, XGBoost, CatBoost, engineered features, 3 seeds, greedy ensemble; from our Kaggle datathon practice</p></div>
+</div>
+<table class="folds" style="margin-top:32px">
+<tr><th></th><th>2022</th><th>2023</th><th>2024</th><th>2025</th></tr>
+<tr><th>Fold 1</th><td class="tr">train</td><td class="va">validate</td><td class="no">–</td><td class="no">–</td></tr>
+<tr><th>Fold 2</th><td class="tr">train</td><td class="tr">train</td><td class="va">validate</td><td class="no">–</td></tr>
+<tr><th>Final</th><td class="tr">train</td><td class="tr">train</td><td class="tr">train</td><td class="te">test, once</td></tr>
+</table>
+<aside>About 1 minute. Every choice, from hyperparameters to ensemble weights, uses only the two validation folds. 2025 is predicted once at the end. Baseline: the same hour one week earlier. We use observed weather, so all errors are an upper bound for a real forecast. Rule taken from the 1st-place GridUp datathon solution: a change is accepted only if it helps in all 4 runs (2 folds × 2 seeds).</aside>
+</section>
