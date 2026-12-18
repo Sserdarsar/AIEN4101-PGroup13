@@ -1,0 +1,11 @@
+order,step,group,R2,gain
+order 1 (proposal),1,hour of day,0.4415778840250498,0.4415778840250498
+order 1 (proposal),2,weekday,0.5441765726923987,0.10259868866734889
+order 1 (proposal),3,month,0.7580304813142131,0.21385390862181441
+order 1 (proposal),4,holidays,0.828295328602975,0.07026484728876181
+order 1 (proposal),5,degree-hours,0.8509288498447961,0.022633521241821164
+order 2 (degree-hours before month),1,hour of day,0.4415778840250498,0.4415778840250498
+order 2 (degree-hours before month),2,weekday,0.5441765726923987,0.10259868866734889
+order 2 (degree-hours before month),3,degree-hours,0.7176075150551857,0.173430942362787
+order 2 (degree-hours before month),4,holidays,0.7957959411879331,0.07818842613274735
+order 2 (degree-hours before month),5,month,0.8509288498447961,0.055132908656863044

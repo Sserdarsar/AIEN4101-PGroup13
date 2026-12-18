@@ -1,0 +1,21 @@
+<section id="data">
+<p class="eyebrow">Data and preprocessing</p>
+<h2>Four public sources, one clean table, no hour removed</h2>
+<div class="cards">
+<div class="card"><p class="num">43,824 h</p><h3>EPİAŞ</h3><p>real-time consumption, Türkiye total, hourly, 2021–2025</p></div>
+<div class="card"><p class="num">8 provinces</p><h3>Open-Meteo</h3><p>temperature, humidity, radiation, cloud cover; weighted by population</p></div>
+<div class="card"><p class="num">84 + 15 days</p><h3>Calendar</h3><p>holidays, Bayram, half-days, administrative leave, bridge days</p></div>
+<div class="card"><p class="num">35,064 h</p><h3>Clean table</h3><p>2022–2025 × 23 columns; anomalies flagged, not deleted</p></div>
+</div>
+<div class="cols" style="margin-top:48px">
+<div><ul>
+<li>Heating and cooling degree-hours with base 18 °C, the best of 36 base pairs</li>
+<li>Solar radiation moved one hour back to match EPİAŞ time stamps</li>
+</ul></div>
+<div><ul>
+<li>Real-time data are 4.7 % above final settlement values, correlation 0.995</li>
+<li>No personal data; every figure cites EPİAŞ and Open-Meteo (CC BY 4.0)</li>
+</ul></div>
+</div>
+<aside>About 1 minute. All sources are public and complete: no missing or duplicated hour. Calendar: 84 holiday rows from the holidays package plus 15 administrative-leave days added by hand. Weather of 8 large provinces, about 45 % of the population, combined with each year’s population weights.</aside>
+</section>

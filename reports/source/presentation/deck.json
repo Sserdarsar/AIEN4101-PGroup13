@@ -1,0 +1,11 @@
+{"v":5,"createdOnFiles":{"v":1,"at":"2026-12-18T17:25:36Z"},"lists":"css","format":{"v":1,"shared":["project/deck.css"]},
+"title":"Electricity consumption and temperature in Türkiye",
+"order":["cover","question","data","daily","workday","holidays","temperature","tracks","features","results","ensemble","errors","rq4","takeaways","limits"],
+"cover":"cover",
+"sections":{"s1":{"description":"Why we asked and what data we used","start":"cover"},
+"s2":{"description":"RQ1 and RQ2: what consumption looks like and how temperature moves it","start":"daily"},
+"s3":{"description":"RQ3: course methods against a competition-style approach","start":"tracks"},
+"s4":{"description":"RQ4 and what we learned","start":"rq4"}},
+"faces":{"inter":{"family":"Inter","href":"https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap"},
+"space-grotesk":{"family":"Space Grotesk","href":"https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&display=swap"}},
+"designSystems":[]}

@@ -1,0 +1,5 @@
+days,temperature,n,spearman_rho,p_value
+all days,below 18 °C,857,-0.517,8.077945662864532e-60
+all days,18 °C and above,604,0.78,8.158317519590866e-125
+working days,below 18 °C,580,-0.682,1.6398220235890571e-80
+working days,18 °C and above,402,0.919,1.1374289613630449e-163

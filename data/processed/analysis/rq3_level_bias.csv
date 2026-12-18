@@ -1,0 +1,4 @@
+year,true growth vs previous year %,bias MWh,MAE,MAE without the yearly bias
+2023,0.2,-271.5,1364.7,1347.6
+2024,5.4,-1668.0,1898.8,1091.1
+2025,3.1,-457.6,1164.8,1101.9

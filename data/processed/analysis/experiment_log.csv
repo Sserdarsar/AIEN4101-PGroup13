@@ -1,0 +1,14 @@
+no,section,tried,result,decision
+1,5 · Track A,"knn: grid ['k=5', 'k=10', 'k=20', 'k=40']","best k=10, CV MAE 2,067",kept for the pool
+2,5 · Track A,"tree: grid ['depth=6', 'depth=8', 'depth=10', 'depth=12', 'depth=16']","best depth=12, CV MAE 2,105",kept for the pool
+3,5 · Track A,"random_forest: grid ['leaf=1,features=0.5', 'leaf=1,features=1.0', 'leaf=3,features=0.5', 'leaf=3,features=1.0', 'leaf=10,features=0.5', 'leaf=10,features=1.0']","best leaf=1,features=0.5, CV MAE 1,858",kept for the pool
+4,5 · Track A,"gradient_boosting: grid ['depth=3', 'depth=5']","best depth=5, CV MAE 1,850",kept for the pool
+5,6 · feature groups,step 1: add rolling_temp,"MAE 1,881 -> 1,746 (4/4 better)",accepted
+6,6 · feature groups,step 2: add holiday_distance,"MAE 1,746 -> 1,696 (4/4 better)",accepted
+7,6 · feature groups,step 3: add day_extremes,"MAE 1,696 -> 1,688 (4/4 better)",accepted
+8,6 · feature groups,add cyclic,"2/4 measurements better, mean change -24 MWh",rejected
+9,6 · hyperparameters,"LightGBM rounds 500/1500/4000, leaves 15/63/255","CV MAE range 1,689–1,698","defaults kept (1500 rounds, 63 leaves): results hardly depend on them"
+10,7 · ensemble,greedy selection with the baseline (lag 168 h) in the pool,"CV MAE 1,372; weight of the baseline 42%",rejected: mixes the one-week-ahead horizon into a weather-and-calendar model (lags belong to Section 9)
+11,7 · ensemble,"greedy selection from 35 weather-and-calendar models, up to 40 steps","best CV MAE 1,632 after 24 picks (3 distinct models)",chosen as the final ensemble
+12,7 · ensemble,equal average of the whole pool,"CV MAE 1,684",kept only for comparison
+13,9 · lag model,"LightGBM with lags of 168 h, 336 h and last week's mean level","CV MAE 1,171 vs 1,683 without lags",reported as the one-week-ahead model

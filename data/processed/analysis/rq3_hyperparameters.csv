@@ -1,0 +1,7 @@
+setting,cv_mae
+rounds=500,1694.0
+rounds=1500,1690.0
+rounds=4000,1689.0
+num_leaves=15,1693.0
+num_leaves=63,1690.0
+num_leaves=255,1698.0

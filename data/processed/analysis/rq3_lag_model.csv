@@ -1,0 +1,4 @@
+model,cv_mae_2023_2024,MAE,RMSE,MAPE
+baseline: same hour one week earlier,1859.0,2018.9,3166.8,5.2
+"Track B LightGBM, no lags (3 seeds)",1683.0,1157.1,1599.1,2.9
+Track B LightGBM + one-week lags (3 seeds),1171.1,924.8,1359.2,2.4

@@ -1,0 +1,7 @@
+<section id="results">
+<p class="eyebrow">RQ3 · Test year 2025</p>
+<h2>Both tracks cut the baseline error by 41–42 %</h2>
+<img class="fig" src="/_blob/d2ddcd66cd7e3bbe3b3e12da5732e06b" alt="Bar chart of 2025 MAE: baseline 2,019, linear regression 1,790, gradient boosting 1,187, LightGBM on course columns 1,243, CatBoost 1,188, greedy ensemble 1,165, LightGBM with one-week lags 925">
+<p class="take">Final ensemble: <b>1,165 MWh</b> (MAPE 2.95 %) vs. baseline <b>2,019</b>. On validation Track B led by 12 %, on 2025 by 2 %.</p>
+<aside>About 1 minute 15 seconds. The black ticks are validation errors, where all choices were made. On 2025 the best course model (gradient boosting, 1,187) and our ensemble (1,165) are almost equal. The orange bar uses last week's consumption and answers a one-week-ahead question: 925 MWh. An equal average of all 35 models scored 1,058 on 2025, but it was the worst on validation, so we did not pick it: choosing after seeing the test would make the test a second validation set.</aside>
+</section>

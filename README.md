@@ -32,16 +32,26 @@ data/
     base_temperature_search.csv    MAE of the 36 degree-hour base pairs
     population_weights.csv, yearly_means.csv
     uecm_check_2024.csv            real-time vs. UEÇM, hour by hour
+    analysis/                    output of 04_analysis.ipynb: result tables of RQ1–RQ4, experiment log,
+                                 hourly 2025 predictions
 notebooks/
   01_data_collection.ipynb
   01_data_collection_colab_run.ipynb   outputs of the collection run (10 Dec 2026, Colab)
   02_first_look.ipynb                  reproduces the tables and figure of the collection report
   03_preprocessing.ipynb               raw files -> clean hourly dataset + preprocessing log
+  04_analysis.ipynb                    RQ1–RQ4; course methods vs. competition-style models; test year 2025
+  05_visualization.ipynb               the 12 final figures, in report and slide size
 reports/
   PGroup13_Proposal.pdf
   PGroup13_Data_Collection_Report.pdf
   PGroup13_Preprocessing_Log.pdf
-  figures/                             Figure 1 of the collection report
+  PGroup13_Analysis_Results.pdf        results of the analysis and learning milestone
+  PGroup13_Final_Report.pdf            final report of the project
+  PGroup13_Presentation.pdf            presentation slides (15 slides)
+  figures/                             Figure 1 of the collection report; fig_rq*.png from 04_analysis
+    final/                             final figures for the report (05_visualization)
+    slides/                            the same figures in slide size
+  source/                              text of the three documents and the scripts that build the PDFs
 tests/
   mock_services.py                     fake EPİAŞ and Open-Meteo services for an offline test
 tools/
@@ -50,6 +60,8 @@ tools/
 
 Data collection deliverables (Milestone 2): see reports/PGroup13_Data_Collection_Report.pdf, Section 8.
 Data preprocessing deliverables (Milestone 3): notebooks/03_preprocessing.ipynb, data/processed/, reports/PGroup13_Preprocessing_Log.pdf.
+Analysis and learning deliverables (Milestone 4): notebooks/04_analysis.ipynb, data/processed/analysis/, reports/PGroup13_Analysis_Results.pdf.
+Visualization deliverables (Milestone 5): notebooks/05_visualization.ipynb, reports/figures/final/ and slides/, reports/PGroup13_Final_Report.pdf, reports/PGroup13_Presentation.pdf.
 
 ## Run the collection
 
@@ -72,6 +84,17 @@ jupyter notebook notebooks/03_preprocessing.ipynb    # Run All, about 15 seconds
 
 No login is needed: the 2024 UEÇM files for Step 3 are already in `data/raw/epias_uecm/` (downloaded with
 `tools/uecm_download_colab.ipynb` and the EPİAŞ login in Colab secrets).
+
+## Run the analysis and the figures
+
+```bash
+jupyter notebook notebooks/04_analysis.ipynb         # Run All, about 35 minutes on 2 CPU cores
+jupyter notebook notebooks/05_visualization.ipynb    # Run All, under a minute (reads the results of 04)
+```
+
+All random steps use fixed seeds, so a new run gives the same numbers. In Colab, 04 installs LightGBM, XGBoost
+and CatBoost itself. The PDFs are rebuilt with `python reports/source/build_analysis_report.py`,
+`build_final_report.py` and `build_presentation.py` (needs `weasyprint` and `markdown`).
 
 ## Sources
 

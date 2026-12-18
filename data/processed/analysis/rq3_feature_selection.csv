@@ -1,0 +1,12 @@
+step,candidate,mae_mean,wins,decision,delta_per_measurement
+0,Track A columns,1881.3,-,start,
+1,rolling_temp,1745.7,4/4,accepted,"[-129.0, -131.0, -142.0, -141.0]"
+1,day_extremes,1788.0,4/4,next round,"[-94.0, -92.0, -95.0, -92.0]"
+1,cyclic,1914.9,2/4,next round,"[113.0, 122.0, -48.0, -52.0]"
+1,holiday_distance,1842.0,3/4,next round,"[4.0, -5.0, -81.0, -75.0]"
+2,day_extremes,1747.1,2/4,next round,"[-2.0, 12.0, -6.0, 1.0]"
+2,cyclic,1753.0,2/4,next round,"[47.0, 45.0, -35.0, -27.0]"
+2,holiday_distance,1696.2,4/4,accepted,"[-37.0, -27.0, -63.0, -71.0]"
+3,day_extremes,1687.8,4/4,accepted,"[-11.0, -17.0, -5.0, -1.0]"
+3,cyclic,1677.8,3/4,next round,"[-3.0, 6.0, -41.0, -36.0]"
+4,cyclic,1663.6,2/4,rejected,"[6.0, 6.0, -54.0, -55.0]"
